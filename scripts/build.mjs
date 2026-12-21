@@ -5,7 +5,7 @@ const read=p=>fs.readFileSync(uri(p),'utf8').replace(/\r\n/g,'\n');
 const check=process.argv.includes('--check');
 const version=JSON.parse(read('package.json')).version;
 const logo=read('ui/logo.svg').trim();
-const license=['LICENSE','vendor/js-yaml.LICENSE.txt','vendor/NameFerry.LICENSE.txt'].map(read).join('\n\n');
+const license=['LICENSE','vendor/js-yaml.LICENSE.txt','vendor/XytlxZipReed.LICENSE.txt'].map(read).join('\n\n');
 const page=read('ui/page.html').replace('@@VERSION@@',version).replace('@@LOGO@@',logo)
   .replace('@@ART@@',read('ui/art.svg')).replace(/:([a-z]+):/g,(_,s)=>icon(s));
 const vendor=read('vendor/js-yaml.min.js').split('//# sourceMappingURL')[0];

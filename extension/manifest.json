@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "FlowFolder · 自动化任务整理助手",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "本机分组 GitHub Actions 工作流，检查重名和本地引用，导出可回退的副本。",
   "action": {
     "default_title": "打开 FlowFolder"

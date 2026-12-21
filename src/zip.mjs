@@ -1,4 +1,4 @@
-// Adapted from NameFerry, MIT. See vendor/NameFerry.LICENSE.txt.
+// Adapted from XytlxZipReed, MIT. See vendor/XytlxZipReed.LICENSE.txt.
 import { inspect } from './paths.mjs';
 
 // ZIP32, Store/Deflate. The reader never inflates or executes any payload.

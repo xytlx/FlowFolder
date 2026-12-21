@@ -1,5 +1,5 @@
 {
- "name":"flowfolder","version":"0.1.0","private":true,
+ "name":"flowfolder","version":"0.1.1","private":true,
  "description":"Offline, reversible workspace for GitHub Actions",
  "type":"module","license":"MIT","engines":{"node":">=22"},
  "scripts":{"test":"node --test","build":"node scripts/build.mjs","check":"node scripts/build.mjs --check && node --test"}

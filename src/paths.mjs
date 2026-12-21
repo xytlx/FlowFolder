@@ -1,4 +1,4 @@
-// Adapted from NameFerry, MIT. See vendor/NameFerry.LICENSE.txt.
+// Adapted from XytlxZipReed, MIT. See vendor/XytlxZipReed.LICENSE.txt.
 // Both tools use the same conservative portability rules. This is not an
 // implementation of any particular filesystem's collation tables.
 const badChar = /[<>:"\\|?*\u0000-\u001f\u007f-\u009f\u061c\u200e\u200f\u202a-\u202e\u2066-\u2069\ufeff]/gu;
