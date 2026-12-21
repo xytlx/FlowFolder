@@ -1,0 +1,8 @@
+.qa/
+node_modules/
+dist/
+.DS_Store
+Thumbs.db
+*.log
+.env*
+__pycache__/

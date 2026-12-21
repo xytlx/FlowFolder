@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+
+<title>FlowFolder · 自动化任务整理助手</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a href="#main" class="skip">跳到主要内容</a>
+<header><div class="container nav flex">
+<div class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44" width="44" height="44" aria-hidden="true"><rect x="1" y="1" width="42" height="42" rx="12" fill="#3855d8"/><path d="M7 13q0-3 3-3h8l4 4h11q4 0 4 3v13q0 3-3 3H10q-3 0-3-3Z" fill="#ffcf61"/><path d="M14 20h8v7h8M22 20h8" fill="none" stroke="#3347aa" stroke-width="2.3"/><g fill="#3347aa"><circle cx="14" cy="20" r="2.6"/><circle cx="30" cy="20" r="2.6"/><circle cx="30" cy="27" r="2.6"/></g></svg><span>Flow<span>Folder</span></span></div>
+<div class="flex utility">
+<span class="local"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2q4 3 9 3 0 13-9 17Q3 18 3 5q5 0 9-3ZM8 12l3 3 5-6"/></svg> 本机处理</span>
+<button id="help" aria-label="使用帮助" aria-haspopup="dialog" class="muted"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M9 9a3 3 0 0 1 6 0c0 2.6-3 2.5-3 5M12 17h.01"/></svg><span>使用帮助</span></button>
+<button id="theme" class="icon" aria-label="切换深浅色"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 14a9 9 0 0 1-11-11 9.2 9.2 0 1 0 11 11Z"/></svg></button>
+</div>
+</div></header>
+<main id="main" tabindex="-1" class="container">
+<div id="start">
+<button class="link" id="resume" hidden><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m10 5-7 7 7 7M3 12h18"/></svg>返回刚才的整理进度</button>
+<div class="hero" id="drop">
+<section class="intro">
+<div class="eyebrow"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8v8M6 14c0-5 12 1 12-6M9 5a3 3 0 1 1-6 0 3 3 0 0 1 6 0M9 19a3 3 0 1 1-6 0 3 3 0 0 1 6 0M21 5a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> GitHub Actions</div>
+<h1>把自动化任务<span>分门别类</span></h1>
+<p>打开项目，自动整理测试、打包、发布等任务。<br>先检查重名和引用，再导出整理好的副本。</p>
+<div class="flex ctas">
+<button class="primary" id="choose"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19V5q0-1 1-1h6l3 3h7v3M3 19l3-8h16l-3 9H3z"/></svg>选择项目文件夹</button>
+<button class="outline" id="pick"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V3m-5 5 5-5 5 5M4 15v6h16v-6"/></svg>打开 ZIP 或文件</button>
+</div>
+<div class="tip">也可直接拖入项目文件夹、ZIP 或 <bdi>.yml / .yaml</bdi> 文件</div>
+</section>
+<div class="art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 322" fill="none" aria-hidden="true">
+<defs>
+ <linearGradient id="gold" x1="0" x2=".24" y1="0" y2="1"><stop stop-color="#ffe093"/><stop offset="1" stop-color="#ffbf47"/></linearGradient>
+ <linearGradient id="blue" x1=".9" y1="0" x2=".1" y2="1"><stop stop-color="#7192ff"/><stop offset="1" stop-color="#334bc3"/></linearGradient>
+ <pattern id="dots" width="15" height="15" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.6" fill="#899eec" opacity=".38"/></pattern>
+</defs>
+<rect x="35" y="35" width="380" height="250" fill="url(#dots)" rx="116"/>
+<path d="M37 156c-36 34-22 95 79 97M300 52c81-38 144 2 132 76-8 49-53 51-54 83s31 35 55 20" stroke="#91a5e9" stroke-width="2.3" stroke-dasharray="5 7" stroke-linecap="round"/>
+<ellipse cx="240" cy="278" rx="149" ry="14" fill="#3855b8" opacity=".1"/>
+<g transform="rotate(-8 220 170)">
+<path d="M98 83q0-15 15-15h70l24 23h122q16 0 16 16v132q0 16-16 16H114q-16 0-16-16Z" fill="#354cba"/>
+<path d="M102 82q0-15 15-15h66l24 23h122q16 0 16 16v130q0 16-16 16H118q-16 0-16-16Z" fill="url(#blue)"/>
+<path d="M117 80h48" stroke="#afc2ff" stroke-width="4" stroke-linecap="round"/>
+</g>
+<g transform="rotate(7 244 156)">
+<rect x="160" y="44" width="168" height="169" rx="14" fill="#c1cff9"/>
+<rect x="156" y="40" width="168" height="170" rx="14" fill="#fff" stroke="#c6d3fb" stroke-width="2"/>
+<rect x="171" y="57" width="33" height="33" rx="9" fill="#dfebff"/>
+<path d="m184 67-5 6 5 6m7-12 5 6-5 6" stroke="#4163d8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M219 64h81m-81 15h50M177 110h123m-123 16h82" stroke="#c3d2f4" stroke-width="7" stroke-linecap="round"/>
+</g>
+<path d="M113 154q0-17 17-17h192l20-20h26q15 0 11 17l-26 123q-3 15-20 15H135q-14 0-16-15Z" fill="#d88f2b"/>
+<path d="M110 153q-1-17 15-17h150l21-21h71q14 0 11 16l-27 122q-3 14-19 14H133q-14 0-15-14Z" fill="url(#gold)" stroke="#f5b536" stroke-width="1.6"/>
+<path d="M119 147h160l22-22h66" stroke="#fff2bc" stroke-width="3" stroke-linecap="round"/>
+<g stroke="#a26219" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+<path d="M210 190h28v35h28M238 190h28"/>
+<g fill="#ffefc9"><rect x="192" y="181" width="18" height="18" rx="5"/><rect x="265" y="181" width="18" height="18" rx="5"/><rect x="265" y="216" width="18" height="18" rx="5"/></g>
+</g>
+<g transform="rotate(-9 89 170)"><rect x="46" y="136" width="82" height="68" rx="16" fill="#344eae" opacity=".12"/><rect x="46" y="130" width="82" height="68" rx="16" fill="#fff" stroke="#d2dffc" stroke-width="2"/>
+<rect x="60" y="147" width="32" height="32" rx="9" fill="#e1f7ec"/><path d="m68 163 6 6 11-13" stroke="#15946d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M101 156h12m-12 12h9" stroke="#b2c3e6" stroke-width="5" stroke-linecap="round"/></g>
+<g transform="rotate(10 367 99)"><rect x="341" y="73" width="60" height="58" rx="16" fill="#3143a5" opacity=".16"/><rect x="340" y="68" width="60" height="58" rx="16" fill="url(#blue)"/><path d="m357 95 12-12 12 12m-12-12v21m-13 5h26" stroke="white" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/></g>
+<path d="M107 29q3 14 15 15-12 2-15 15-2-13-15-15 13-1 15-15m285 153q2 12 13 13-11 2-13 14-3-12-13-14 10-1 13-13" fill="#f1aa29"/><circle cx="70" cy="99" r="5" fill="#708dff"/><circle cx="401" cy="245" r="6" fill="#5bb9a4"/>
+</svg>
+</div>
+</div>
+<div class="section-title flex"><h2>没有项目？用示例试试</h2><span class="faint">无需登录 GitHub</span></div>
+<div class="samples">
+<button id="sample" class="example">
+<span class="badge blue"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M2 14V4h7l2 2h7v2M6 20V9h6l2 2h8v9Z"/></svg></span><span><strong>体验自动分组</strong><small>看看 12 个任务如何按用途归类</small></span><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg>
+</button>
+<button id="conflict" class="example">
+<span class="badge amber"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3q1-1 2 1l8 15q0 2-2 2H4q-2 0-2-2L10 4q1-2 2-1ZM12 9v5m0 3h.01"/></svg></span><span><strong>练习解决重名</strong><small>找出同名文件，避免相互覆盖</small></span><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg>
+</button>
+</div>
+<details class="explainer"><summary>第一次使用，应该选哪个文件？</summary>
+<p>如果你在 GitHub 下载了项目源码，直接打开下载的 ZIP。已经解压的项目，可以选包含 <bdi>.github/workflows</bdi> 的文件夹，或直接多选这个目录里的工作流文件。浏览器可能把选择文件夹称为“上传”，这里的程序只在本机读取，不向网站发送文件。</p>
+<p>普通文档、Windows 计划任务和手机自动化指令不适用。没有 GitHub 项目时，先试试上面的示例。</p></details>
+</div>
+<section id="board" hidden>
+<div class="boardtop flex">
+<div class="project">
+<button id="home" class="link"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m10 5-7 7 7 7M3 12h18"/></svg>返回首页</button>
+<h1 id="project" tabindex="-1"></h1><div id="stats"></div>
+</div>
+<div class="flex tools">
+<button id="undo" class="muted" disabled><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5 3 11l6 6M3 11h11q7 0 7 8"/></svg>撤销</button>
+<button id="list" class="outline" title="只下载文件名和分组，不含工作流内容"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13m-5-5 5 5 5-5M4 15v6h16v-6"/></svg>保存清单</button>
+<button id="export" class="primary" aria-haspopup="dialog"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h18v5H3zM5 8v13h14V8M10 12h4"/></svg>导出整理包</button>
+</div></div>
+<div class="flex review" id="alert" hidden><span><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3q1-1 2 1l8 15q0 2-2 2H4q-2 0-2-2L10 4q1-2 2-1ZM12 9v5m0 3h.01"/></svg></span><div id="warning"></div><button id="issues" class="outline">逐项核对</button></div>
+<div class="workspace">
+<aside>
+<h2>任务分组</h2>
+<button id="all" class="filter"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>全部任务<span></span></button>
+<div id="folders"></div>
+<button id="newFolder" class="muted"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-8-8v16"/></svg>新建分组</button>
+</aside>
+<div class="content">
+<div class="flex searchrow"><label class="search"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10a7 7 0 1 0-14 0 7 7 0 1 0 14 0Zm-2 5 6 6"/></svg><input id="query" type="search" autocomplete="off" aria-label="搜索任务" placeholder="搜索任务名称、文件名或触发条件"></label>
+<button id="move" disabled class="outline" aria-haspopup="dialog"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11V7H12L9 4H3v16h11M13 16h9m-4-4 4 4-4 4"/></svg><span>移动分组</span></button></div>
+<div class="tabletop grid"><input type="checkbox" id="checkAll" aria-label="选择当前筛选下的全部任务"><span id="total" role="status">任务名称</span><span>触发条件</span><span>所属分组</span><span>检查</span></div>
+<div id="rows"></div>
+<div class="noresult" hidden id="empty">没有匹配的任务。<button class="link" id="reset">查看全部任务</button></div>
+<div class="flex rowfoot"><span id="picked"></span><button id="deselect" class="link" hidden>取消选择</button>
+<div class="flex pager" id="pager" hidden><button id="prev" aria-label="上一页" class="icon"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m10 5-7 7 7 7M3 12h18"/></svg></button><span id="page"></span><button id="next" aria-label="下一页" class="icon"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button></div>
+</div>
+</div>
+</div>
+<p class="footnote" id="hint">点击任务名查看详情，点击分组名称调整归类。检查仅覆盖常见配置和本地引用。</p>
+</section>
+<input id="folder" type="file" multiple webkitdirectory hidden>
+<input id="files" type="file" accept=".zip,.yml,.yaml" multiple hidden>
+<div id="notice" role="status" aria-live="polite" aria-atomic="true"></div>
+</main>
+<footer class="container flex">
+<span><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg>不会修改原文件，也不会运行任务</span>
+<button id="about" class="muted">FlowFolder · v0.1.0</button>
+</footer>
+<dialog id="modal" aria-labelledby="modalTitle">
+<div class="flex modalTop"><h2 id="modalTitle"></h2><button id="close" class="icon" aria-label="关闭"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
+<div id="body"></div>
+<div id="dialogError" role="alert"></div>
+<div id="buttons" class="flex"></div></dialog>
+<script src="app.js"></script>
+</body></html>

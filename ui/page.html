@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+@@CSP@@
+<title>FlowFolder · 自动化任务整理助手</title>
+@@CSS@@
+</head>
+<body>
+<a href="#main" class="skip">跳到主要内容</a>
+<header><div class="container nav flex">
+<div class="brand">@@LOGO@@<span>Flow<span>Folder</span></span></div>
+<div class="flex utility">
+<span class="local">:shield: 本机处理</span>
+<button id="help" aria-label="使用帮助" aria-haspopup="dialog" class="muted">:help:<span>使用帮助</span></button>
+<button id="theme" class="icon" aria-label="切换深浅色">:moon:</button>
+</div>
+</div></header>
+<main id="main" tabindex="-1" class="container">
+<div id="start">
+<button class="link" id="resume" hidden>:back:返回刚才的整理进度</button>
+<div class="hero" id="drop">
+<section class="intro">
+<div class="eyebrow">:branch: GitHub Actions</div>
+<h1>把自动化任务<span>分门别类</span></h1>
+<p>打开项目，自动整理测试、打包、发布等任务。<br>先检查重名和引用，再导出整理好的副本。</p>
+<div class="flex ctas">
+<button class="primary" id="choose">:open:选择项目文件夹</button>
+<button class="outline" id="pick">:upload:打开 ZIP 或文件</button>
+</div>
+<div class="tip">也可直接拖入项目文件夹、ZIP 或 <bdi>.yml / .yaml</bdi> 文件</div>
+</section>
+<div class="art">@@ART@@</div>
+</div>
+<div class="section-title flex"><h2>没有项目？用示例试试</h2><span class="faint">无需登录 GitHub</span></div>
+<div class="samples">
+<button id="sample" class="example">
+<span class="badge blue">:folders:</span><span><strong>体验自动分组</strong><small>看看 12 个任务如何按用途归类</small></span>:right:
+</button>
+<button id="conflict" class="example">
+<span class="badge amber">:alert:</span><span><strong>练习解决重名</strong><small>找出同名文件，避免相互覆盖</small></span>:right:
+</button>
+</div>
+<details class="explainer"><summary>第一次使用，应该选哪个文件？</summary>
+<p>如果你在 GitHub 下载了项目源码，直接打开下载的 ZIP。已经解压的项目，可以选包含 <bdi>.github/workflows</bdi> 的文件夹，或直接多选这个目录里的工作流文件。浏览器可能把选择文件夹称为“上传”，这里的程序只在本机读取，不向网站发送文件。</p>
+<p>普通文档、Windows 计划任务和手机自动化指令不适用。没有 GitHub 项目时，先试试上面的示例。</p></details>
+</div>
+<section id="board" hidden>
+<div class="boardtop flex">
+<div class="project">
+<button id="home" class="link">:back:返回首页</button>
+<h1 id="project" tabindex="-1"></h1><div id="stats"></div>
+</div>
+<div class="flex tools">
+<button id="undo" class="muted" disabled>:undo:撤销</button>
+<button id="list" class="outline" title="只下载文件名和分组，不含工作流内容">:download:保存清单</button>
+<button id="export" class="primary" aria-haspopup="dialog">:archive:导出整理包</button>
+</div></div>
+<div class="flex review" id="alert" hidden><span>:alert:</span><div id="warning"></div><button id="issues" class="outline">逐项核对</button></div>
+<div class="workspace">
+<aside>
+<h2>任务分组</h2>
+<button id="all" class="filter">:grid:全部任务<span></span></button>
+<div id="folders"></div>
+<button id="newFolder" class="muted">:plus:新建分组</button>
+</aside>
+<div class="content">
+<div class="flex searchrow"><label class="search">:search:<input id="query" type="search" autocomplete="off" aria-label="搜索任务" placeholder="搜索任务名称、文件名或触发条件"></label>
+<button id="move" disabled class="outline" aria-haspopup="dialog">:move:<span>移动分组</span></button></div>
+<div class="tabletop grid"><input type="checkbox" id="checkAll" aria-label="选择当前筛选下的全部任务"><span id="total" role="status">任务名称</span><span>触发条件</span><span>所属分组</span><span>检查</span></div>
+<div id="rows"></div>
+<div class="noresult" hidden id="empty">没有匹配的任务。<button class="link" id="reset">查看全部任务</button></div>
+<div class="flex rowfoot"><span id="picked"></span><button id="deselect" class="link" hidden>取消选择</button>
+<div class="flex pager" id="pager" hidden><button id="prev" aria-label="上一页" class="icon">:back:</button><span id="page"></span><button id="next" aria-label="下一页" class="icon">:right:</button></div>
+</div>
+</div>
+</div>
+<p class="footnote" id="hint">点击任务名查看详情，点击分组名称调整归类。检查仅覆盖常见配置和本地引用。</p>
+</section>
+<input id="folder" type="file" multiple webkitdirectory hidden>
+<input id="files" type="file" accept=".zip,.yml,.yaml" multiple hidden>
+<div id="notice" role="status" aria-live="polite" aria-atomic="true"></div>
+</main>
+<footer class="container flex">
+<span>:lock:不会修改原文件，也不会运行任务</span>
+<button id="about" class="muted">FlowFolder · v@@VERSION@@</button>
+</footer>
+<dialog id="modal" aria-labelledby="modalTitle">
+<div class="flex modalTop"><h2 id="modalTitle"></h2><button id="close" class="icon" aria-label="关闭">:close:</button></div>
+<div id="body"></div>
+<div id="dialogError" role="alert"></div>
+<div id="buttons" class="flex"></div></dialog>
+@@JS@@
+</body></html>
