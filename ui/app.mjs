@@ -355,6 +355,6 @@ $('about').onclick=()=>{
  modal('关于 FlowFolder');
  el('p','本地开源工具 · MIT 许可证。工具不会上传项目、执行任务或自动提交。');
  el('h3','开源组件');
- el('p','使用 js-yaml 4.3.3 读取配置，压缩包组件改编自 XytlxZipReed。');
+ el('p','使用 js-yaml 4.3.3 读取配置，压缩包组件改编自 LXZipReed。');
  const d=el('details');el('summary','查看许可证',null,d);el('pre',licenses,null,d);
 };

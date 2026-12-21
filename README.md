@@ -65,4 +65,4 @@
 
 可选的 `node scripts/check-project.mjs <项目路径>` 只读检查工作流及分组清单。退出码 0 代表通过基础检查，1 代表发现问题或清单有变动，2 代表无法读取或导入。
 
-[MIT 许可证](LICENSE) · YAML 解析采用 [js-yaml](vendor/js-yaml.LICENSE.txt) · ZIP 与路径检查沿用 [XytlxZipReed](vendor/XytlxZipReed.LICENSE.txt) 的代码。单文件及扩展的页脚可查看许可声明。
+[MIT 许可证](LICENSE) · YAML 解析采用 [js-yaml](vendor/js-yaml.LICENSE.txt) · ZIP 与路径检查沿用 [LXZipReed](vendor/LXZipReed.LICENSE.txt) 的代码。单文件及扩展的页脚可查看许可声明。

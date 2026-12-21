@@ -1,4 +1,4 @@
-# FlowFolder 0.1.1
+# FlowFolder 0.1.2
 
 A local organizer for GitHub Actions workflows. The interface is in Simplified Chinese. Download **FlowFolder.html** and open it in Edge or Chrome. No account, server or installation is required.
 
