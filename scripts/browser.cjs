@@ -40,7 +40,7 @@ async function run(){
   assert.ok(fs.statSync(dest).size>100);
   return dest;
  };
- await open();await fit('home');
+ await open();assert.equal(await p.locator('html').getAttribute('lang'),'en');await fit('home');await p.click('#zh');
  await p.locator('#help').press('Enter');await p.waitForSelector('dialog[open]');await close();
  assert.equal(await p.evaluate(()=>document.activeElement.id),'help');
  await p.locator('#sample').press('Enter');await done();
@@ -120,7 +120,7 @@ async function run(){
  assert.equal(await rows.count(),2);assert.equal(await p.locator('#rows img').count(),0);
  await p.click('#home');await p.click('#theme');
  await fit('dark');await p.click('#theme');
- for(const [w,h] of [[1440,900],[1024,768],[768,1024],[375,812],[812,375],[320,640]]){
+ for(const [w,h] of [[1440,900],[1024,768],[768,900],[1050,600]]){
   await p.setViewportSize({width:w,height:h});await fit('home-'+w);
   await p.click('#sample');await done();await fit('work-'+w);
   if(w===375||w===320){
@@ -133,7 +133,7 @@ async function run(){
   await p.click('#home');
  }
  assert.deepEqual(errors,[]);assert.deepEqual(outside,[]);
- console.log('PASS',process.env.BROWSER||'Edge','folder, files, ZIP import + export, rollback setup, empty/broken states, query, change group, undo, collisions, keyboard, 6 widths, offline.');
+ console.log('PASS',process.env.BROWSER||'Edge','folder, files, ZIP import + export, rollback setup, empty/broken states, query, change group, undo, collisions, keyboard, 4 desktop sizes, offline.');
  }finally{await b.close()}
 }
 run().catch(e=>{console.error(e);process.exitCode=1});

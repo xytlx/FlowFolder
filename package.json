@@ -1,6 +1,16 @@
 {
- "name":"flowfolder","version":"0.1.2","private":true,
- "description":"Offline, reversible workspace for GitHub Actions",
- "type":"module","license":"MIT","engines":{"node":">=22"},
- "scripts":{"test":"node --test","build":"node scripts/build.mjs","check":"node scripts/build.mjs --check && node --test"}
+  "name": "flowfolder",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Review, group and export GitHub Actions workflow files without running them.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test",
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/build.mjs --check && node --test"
+  }
 }

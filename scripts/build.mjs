@@ -7,10 +7,10 @@ const version=JSON.parse(read('package.json')).version;
 const logo=read('ui/logo.svg').trim();
 const license=['LICENSE','vendor/js-yaml.LICENSE.txt','vendor/LXZipReed.LICENSE.txt'].map(read).join('\n\n');
 const page=read('ui/page.html').replace('@@VERSION@@',version).replace('@@LOGO@@',logo)
-  .replace('@@ART@@',read('ui/art.svg')).replace(/:([a-z]+):/g,(_,s)=>icon(s));
+  .replace(/:([a-z]+):/g,(_,s)=>icon(s));
 const vendor=read('vendor/js-yaml.min.js').split('//# sourceMappingURL')[0];
 function plain(p){return read(p).replace(/^import .+;$/gm,'').replace(/^export /gm,'')}
-const modules=['src/paths.mjs','src/zip.mjs','src/archive.mjs','src/flow.mjs','src/examples.mjs','ui/icons.mjs'];
+const modules=['src/locale.js','src/paths.mjs','src/zip.mjs','src/archive.mjs','src/flow.mjs','src/examples.mjs','ui/icons.mjs'];
 const code=vendor+"\n;(()=>{\n'use strict';\nconst licenses="+JSON.stringify(license)+';\n'+modules.map(plain).join('\n')+
  '\n;(()=>{\n'+plain('ui/app.mjs')+'\n})();\n})();\n';
 if(/<\/script/i.test(code))throw Error('unexpected script end');
@@ -26,9 +26,9 @@ emit('extension/index.html',page.replace('@@CSP@@','').replace('@@CSS@@','<link 
 emit('extension/app.js',code);
 emit('extension/style.css',read('ui/style.css'));
 emit('extension/manifest.json',JSON.stringify({
- manifest_version:3,name:'FlowFolder · 自动化任务整理助手',version,
- description:'本机分组 GitHub Actions 工作流，检查重名和本地引用，导出可回退的副本。',
- action:{default_title:'打开 FlowFolder'},icons:Object.fromEntries([16,32,48,128].map(n=>[n,'icon-'+n+'.png'])),
+ manifest_version:3,name:'FlowFolder',version,
+ description:'Group GitHub Actions workflows locally and export a reversible copy.',
+ action:{default_title:'Open FlowFolder'},icons:Object.fromEntries([16,32,48,128].map(n=>[n,'icon-'+n+'.png'])),
  background:{service_worker:'open.js'},
  content_security_policy:{extension_pages:"default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"}
 },null,2)+'\n');

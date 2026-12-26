@@ -1,4 +1,14 @@
-# v0.1.2 · 2026-12-22
+# Release history
+
+## 0.2.0 · 2026-12-26
+
+- A new desktop layout for FlowFolder with clear actions, keyboard focus and support for both English and Simplified Chinese.
+- English on first launch, with a local preference where available.
+- Updated packaging, verification instructions and demonstration screenshots.
+
+## Earlier releases
+
+### v0.1.2 · 2026-12-22
 
 更新内含 ZIP 处理代码的项目名为 LXZipReed，保留原始许可与版权声明。
 

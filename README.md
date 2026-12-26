@@ -1,68 +1,27 @@
-# FlowFolder · 自动化任务整理助手
+# FlowFolder
 
-> [权利与来源](RIGHTS.md) · [下载最新版](https://github.com/xytlx/FlowFolder/releases/latest)　
+Review, group and export GitHub Actions workflow files without running them.
 
+[**Download FlowFolder.html**](https://github.com/xytlx/FlowFolder/releases/latest/download/FlowFolder.html) · [All downloads](https://github.com/xytlx/FlowFolder/releases/latest) · [Chinese guide](README.zh-CN.md)
 
-**双击 FlowFolder.html，用 Edge 或 Chrome 离线整理 GitHub Actions 工作流。** 不用安装、登录或填写密钥。界面为简体中文。[English guide](docs/English.md)
+![The FlowFolder workspace using demonstration data](docs/preview.png)
 
-![打开项目或先用示例练习](docs/home.png)
+## Getting started
 
-## 第一次用，先试这三步
+Save **FlowFolder.html** and open it in a recent desktop version of Edge or Chrome. The source ZIP is for developers. The interface starts in English. Switch to Simplified Chinese in the app. If local preference storage is unavailable, the switch works for the current session.
 
-1. 双击 **FlowFolder.html**。如果打开的是文字编辑器，右击文件，选择“打开方式”中的 Edge 或 Chrome。
-2. 点 **体验自动分组**。12 个练习任务会按用途归类。点任意任务的分组名称，把它移到“我的任务”，再点 **撤销**。
-3. 点 **导出整理包 → 下载 ZIP**。回到首页，点 **打开 ZIP 或文件**，选刚下载的 ZIP，检查分组是否保留。练习数据请勿提交到真实项目。
+1. Choose **Group by purpose** for a practice project. For your own work, open a source ZIP, a project folder containing `.github/workflows`, or individual YAML workflow files. This is a GitHub Actions organizer.
+2. Review suggested groups. Click a workflow name to inspect it. Choose a group to move a workflow or select multiple rows. **Undo** reverses the last change. Switching languages preserves file contents and existing folder names.
+3. Resolve flagged problems, then select **Export ZIP**. The ZIP contains a grouped copy, the flat layout used by GitHub, the manifest, and a backup. Reopen the downloaded ZIP to review later changes.
 
-遇到相同文件名时，可用首页的 **练习解决重名** 演练。点标记的任务，将一个副本改为 `web-check.yml`，全部核对完即可下载。
+Workflows may include private information. Check the entire ZIP before sharing. Compare changes on a separate branch before using any output in a real repository. The local checks are limited to common configuration and reference issues. No workflow is executed, uploaded or committed by the app.
 
-## 整理自己的任务
+## Browser extension
 
-| 手头有什么 | 怎样打开 |
-| --- | --- |
-| 从 GitHub 下载的项目源码 ZIP | 点“打开 ZIP 或文件”，无需解压 |
-| 已解压的项目 | 点“选择项目文件夹”，选含 `.github/workflows` 的项目根目录 |
-| 只有一些工作流 | 多选小写后缀的 `.yml` 或 `.yaml` 文件，或拖入窗口 |
-| 上次的整理结果 | 选整个整理包 ZIP，或解压后选其中的 `project` 文件夹 |
+Download [FlowFolder-Extension.zip](https://github.com/xytlx/FlowFolder/releases/latest/download/FlowFolder-Extension.zip) and extract it. In the browser extension settings, enable developer mode, choose **Load unpacked**, and select the folder containing `manifest.json`. Remove the extension from the same settings page. Managed browsers may restrict this option.
 
-只处理一个项目里的 GitHub Actions 工作流。Windows 计划任务、日程和普通文档不适用。浏览器选择文件夹时可能显示“上传”，本工具只在当前设备读取文件。
+## Verification and support
 
-![示例任务的分组和检查结果](docs/workspace.png)
+The latest release provides the downloadable files and SHA256SUMS.txt. Keep the old version and export important data before upgrading. Check the new copy before retiring the previous one. For bug reports, include a small synthetic example and the app version. Never post private files or credentials.
 
-- **找到任务**　按文件名、任务名或触发条件搜索。点任务名查看详情。
-- **修改分类**　自动分组参考文件名、任务名称和触发条件，可能分错。点分组名称调整，也可以勾选多个任务一起移动。可撤销最近 40 次操作，空组不导出。
-- **处理提醒**　散选的普通文件可以改导出名。项目原有工作流保留文件名，以免破坏引用。缺少被调用的任务时，请改选整个项目。文件内容有错时请在原项目的副本中修正后再打开。
-- **保留结果**　“保存清单”只导出全部分组、文件名及待核对标记。要继续整理请下载完整 ZIP。关闭、刷新或换项目之前先导出，未下载的进度不会永久保存。
-
-## 哪一份该用，怎样恢复
-
-导出只生成新文件，不写回原项目、不运行任务、不自动推送。**整理包只包含工作流及管理文件，不包含整个项目。**
-
-| 整理包内的位置 | 用途 |
-| --- | --- |
-| `任务清单.md`、`使用说明.txt` | 查看分类与操作说明 |
-| `project/.github/workflows/` | 按 [GitHub 的工作流目录要求](https://docs.github.com/en/actions/how-tos/reuse-automations/reuse-workflows) 存放的单层副本 |
-| `project/FlowFolder/groups/` | 按用途分文件夹的副本，供人浏览和编辑 |
-| `project/FlowFolder/map.json` | 记录上次导出的分组与内容摘要，请和两份副本放在一起 |
-| `恢复原件.zip` | **解压到空文件夹**，取回本次导入前的工作流。散选文件用编号隔开，避免同名覆盖 |
-| `backup/` | 按编号保存本次导入的原件，`index.json` 对应原路径，如有旧清单也会保留 |
-
-修改其中一份后，重新打开完整的 `project` 文件夹。两份不一致或缺一份时，打开提示项，核对内容并选择要用的版本，再导出新包。工具不会自动合并两份修改。每次恢复都以**本次导入**为准，请另存最初的整理包。
-
-整理包包含完整工作流及备份，分享前请检查是否有私密内容。要应用到仓库，先在独立副本或分支里检查改动，再按需加入 `project` 下的内容。不要把整个整理包或备份提交到仓库。
-
-## 限制和排错
-
-- 每次 1–300 个工作流，UTF-8 编码，单份最多 512 KiB，导出选中内容合计最多 12 MiB。普通 ZIP32 最多 128 MiB、10,000 个条目，支持存储或 Deflate 压缩。
-- ZIP 过大、加密或含不支持的条目时，可先解压可信项目，直接选其工作流文件。多个项目请分开导入。
-- 只检查常见 YAML 结构、重名、部分本地调用、循环调用与按名称触发的关系。复杂配置可能需要人工核对。不会连接 GitHub 验证远端依赖、权限、密钥或实际运行结果。
-- 为保持离线，使用设备自带浏览器打开下载的 HTML。浏览器内的源码预览页面不能替代下载文件。
-
-## 可选扩展和开发
-
-日常使用只需要单文件。希望从工具栏打开时，可解压 **FlowFolder-Extension.zip**，在 Edge 的扩展管理页面开启开发人员模式，点“加载解压缩的扩展”，选择直接含 `manifest.json` 的目录。扩展在独立标签页中运行，不要求网站访问权限。保留解压目录，移除扩展后再清理目录。
-
-开发者使用 Node.js 22 或更高版本。在源码目录运行 `node scripts/build.mjs` 重新生成 HTML 和扩展页面，运行 `node scripts/build.mjs --check` 和 `node --test` 检查。核心测试无需安装依赖。详见[测试说明](docs/testing.md)和[版本记录](CHANGELOG.md)。
-
-可选的 `node scripts/check-project.mjs <项目路径>` 只读检查工作流及分组清单。退出码 0 代表通过基础检查，1 代表发现问题或清单有变动，2 代表无法读取或导入。
-
-[MIT 许可证](LICENSE) · YAML 解析采用 [js-yaml](vendor/js-yaml.LICENSE.txt) · ZIP 与路径检查沿用 [LXZipReed](vendor/LXZipReed.LICENSE.txt) 的代码。单文件及扩展的页脚可查看许可声明。
+[Build and test](docs/verification.md) · [Release notes](CHANGELOG.md) · [Rights and credits](RIGHTS.md) · [MIT license](LICENSE)

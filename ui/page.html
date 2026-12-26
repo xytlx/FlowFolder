@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,11 +8,11 @@
 <title>FlowFolder · 自动化任务整理助手</title>
 @@CSS@@
 </head>
-<body>
+<body data-workspace="FlowFolder">
 <a href="#main" class="skip">跳到主要内容</a>
 <header><div class="container nav flex">
 <div class="brand">@@LOGO@@<span>Flow<span>Folder</span></span></div>
-<div class="flex utility">
+<div class="flex utility"><div class="lx-languages" role="group" aria-label="Language" ><button type="button" id="en" lang="en" aria-pressed="true">English</button><button type="button" id="zh" lang="zh-CN" aria-pressed="false">简体中文</button></div>
 <span class="local">:shield: 本机处理</span>
 <button id="help" aria-label="使用帮助" aria-haspopup="dialog" class="muted">:help:<span>使用帮助</span></button>
 <button id="theme" class="icon" aria-label="切换深浅色">:moon:</button>
@@ -32,7 +32,33 @@
 </div>
 <div class="tip">也可直接拖入项目文件夹、ZIP 或 <bdi>.yml / .yaml</bdi> 文件</div>
 </section>
-<div class="art">@@ART@@</div>
+<div class="art" aria-hidden="true">
+<svg viewBox="0 0 460 284" fill="none" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<pattern id="grid" width="17" height="17" patternUnits="userSpaceOnUse"><circle cx="1.6" cy="1.6" r="1" fill="#fff" opacity=".25"/></pattern>
+<linearGradient x1=".9" y1="0" x2="0" y2="1" id="field"><stop stop-color="#486deb"/><stop offset="1" stop-color="#142b87"/></linearGradient>
+<linearGradient id="folderFace" x2="0.8" y2="0.6"><stop stop-color="#ffe5a2"/><stop offset="1" stop-color="#ffba47"/></linearGradient>
+</defs>
+<rect width="460" height="284" fill="url(#field)" rx="19"/>
+<rect x="10" y="10" width="440" height="264" fill="url(#grid)"/>
+<rect x="17" y="17" width="426" height="250" rx="12" stroke="#a8c3ff" opacity=".45"/>
+<g stroke="#cde4ff" stroke-width="2.5" stroke-linecap="round">
+<path d="M116 141H192Q204 141 204 129V74Q204 61 217 61H287M116 141H287M116 141H192Q204 141 204 153V208Q204 221 217 221H287"/>
+<circle cx="204" cy="141" r="8" fill="#a1ffcd" stroke="#234496"/>
+</g>
+<path d="M45 90h49l18 16h49v83H45Z" fill="#ef8d31"/>
+<g transform="rotate(-8 107 153)">
+<rect x="71" y="73" width="76" height="101" rx="7" fill="#fff"/>
+<path d="M86 91h18m-18 12h44m-44 12h29" stroke="#5a89f4" stroke-width="5" stroke-linecap="round"/></g>
+<path d="M43 127q0-5 5-5h111q8 0 7 8l-10 55q-1 8-10 8H57q-9 0-10-8Z" fill="url(#folderFace)" stroke="#ffdf92" stroke-width="2"/>
+<g fill="#fff"><rect x="270" y="35" width="144" height="52" rx="10"/><rect x="270" y="115" width="144" height="52" rx="10"/><rect x="270" y="195" width="144" height="52" rx="10"/></g>
+<g stroke-linecap="round" stroke-linejoin="round" stroke-width="3">
+<path d="M284 56l8 10 15-15" stroke="#008d69"/>
+<path d="M296 129l12 7v12l-12 7-12-7v-12zM284 136l12 7 12-7m-12 7v12" stroke="#565ddd"/>
+<path d="M286 213h20v16h-20zM291 209h10m-10 10h9m-9 5h6" stroke="#c6711e"/>
+<path d="M324 55h66m-66 80h56m-56 80h64" stroke="#2e3f72" stroke-width="6"/>
+<path d="M324 67h38m-38 80h55m-55 80h45" stroke="#b5c7ef" stroke-width="5"/>
+</g></svg></div>
 </div>
 <div class="section-title flex"><h2>没有项目？用示例试试</h2><span class="faint">无需登录 GitHub</span></div>
 <div class="samples">
