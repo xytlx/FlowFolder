@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2044%2044%22%20width%3D%2244%22%20height%3D%2244%22%20aria-hidden%3D%22true%22%3E%3Crect%20x%3D%221%22%20y%3D%221%22%20width%3D%2242%22%20height%3D%2242%22%20rx%3D%2212%22%20fill%3D%22%233855d8%22%2F%3E%3Cpath%20d%3D%22M7%2013q0-3%203-3h8l4%204h11q4%200%204%203v13q0%203-3%203H10q-3%200-3-3Z%22%20fill%3D%22%23ffcf61%22%2F%3E%3Cpath%20d%3D%22M14%2020h8v7h8M22%2020h8%22%20fill%3D%22none%22%20stroke%3D%22%233347aa%22%20stroke-width%3D%222.3%22%2F%3E%3Cg%20fill%3D%22%233347aa%22%3E%3Ccircle%20cx%3D%2214%22%20cy%3D%2220%22%20r%3D%222.6%22%2F%3E%3Ccircle%20cx%3D%2230%22%20cy%3D%2220%22%20r%3D%222.6%22%2F%3E%3Ccircle%20cx%3D%2230%22%20cy%3D%2227%22%20r%3D%222.6%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2044%2044%22%20width%3D%2244%22%20height%3D%2244%22%20aria-hidden%3D%22true%22%3E%3Crect%20x%3D%221%22%20y%3D%221%22%20width%3D%2242%22%20height%3D%2242%22%20rx%3D%2212%22%20fill%3D%22%233855d8%22%2F%3E%3Cpath%20d%3D%22M7%2013q0-3%203-3h8l4%204h11q4%200%204%203v13q0%203-3%203H10q-3%200-3-3Z%22%20fill%3D%22%236ee6f1%22%2F%3E%3Cpath%20d%3D%22M14%2020h8v7h8M22%2020h8%22%20fill%3D%22none%22%20stroke%3D%22%233347aa%22%20stroke-width%3D%222.3%22%2F%3E%3Cg%20fill%3D%22%233347aa%22%3E%3Ccircle%20cx%3D%2214%22%20cy%3D%2220%22%20r%3D%222.6%22%2F%3E%3Ccircle%20cx%3D%2230%22%20cy%3D%2220%22%20r%3D%222.6%22%2F%3E%3Ccircle%20cx%3D%2230%22%20cy%3D%2227%22%20r%3D%222.6%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
 <title>FlowFolder · 自动化任务整理助手</title>
 <style>
 *{box-sizing:border-box}
-:root{color-scheme:light;--bg:#f6f8fc;--paper:#fff;--ink:#182641;--muted:#58667f;--line:#dce3ef;--blue:#304ec7;--soft:#ebf0ff;--tint:#f7f9fe;--warn:#92490c;--warm:#fff4df;--green:#127550;--mint:#e6f8ee;--focus:#155bc0;--shadow:0 3px 8px #1b317808,0 1px 2px #10237104;--hero:#edf2ff}
-:root[data-theme=dark]{color-scheme:dark;--bg:#111828;--paper:#1a2437;--ink:#f6f8fd;--muted:#bcc9df;--line:#374761;--blue:#b2c3ff;--soft:#253861;--tint:#1e2c42;--warn:#ffd194;--warm:#44301c;--green:#8ae5bc;--mint:#173c38;--focus:#ffca64;--shadow:none;--hero:#1d2e51}
+:root{color-scheme:light;--bg:#f6f8fc;--paper:#fff;--ink:#182641;--muted:#58667f;--line:#dce3ef;--blue:#304ec7;--soft:#ebf0ff;--tint:#f7f9fe;--warn:#1353d1;--warm:#f1f5fe;--green:#127550;--mint:#e6f8ee;--focus:#155bc0;--shadow:0 3px 8px #1b317808,0 1px 2px #10237104;--hero:#edf2ff}
+:root[data-theme=dark]{color-scheme:dark;--bg:#111828;--paper:#1a2437;--ink:#f6f8fd;--muted:#bcc9df;--line:#374761;--blue:#b2c3ff;--soft:#253861;--tint:#1e2c42;--warn:#c9d9fa;--warm:#233355;--green:#8ae5bc;--mint:#173c38;--focus:#bfd3f9;--shadow:none;--hero:#1d2e51}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Segoe UI","Microsoft YaHei UI","PingFang SC",system-ui,sans-serif}
 main{outline:none;min-height:57vh}
 h1,h2,h3,p{margin:0;overflow-wrap:anywhere}
@@ -78,7 +78,7 @@ footer .muted{font-size:.84rem;font-weight:400}
 #project:focus{outline:none}
 #home{margin-left:-8px;font-size:.89rem;font-weight:500}
 #stats{margin-top:4px}
-.review{border:1px solid #c9893a59;padding:12px 16px;border-radius:14px;margin-bottom:18px;font-size:.95rem;gap:12px}
+.review{border:1px solid #7597d959;padding:12px 16px;border-radius:14px;margin-bottom:18px;font-size:.95rem;gap:12px}
 .review span{display:grid}
 #warning{flex:1;min-width:min(230px,100%)}
 #issues{color:var(--ink);min-height:40px}
@@ -118,7 +118,7 @@ input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--blue);cu
 .noresult{padding:55px 15px;text-align:center;color:var(--muted)}
 .footnote{margin-top:18px}
 #notice:not(:empty){position:fixed;z-index:5;bottom:20px;left:50%;transform:translateX(-50%);width:max-content;max-width:92vw;overflow-wrap:anywhere;border-radius:13px;color:white;background:#203157;padding:13px 23px;box-shadow:0 4px 14px #111f4021;pointer-events:none}
-#notice.error:not(:empty){background:#873711}
+#notice.error:not(:empty){background:#1649ae}
 dialog{border:1px solid var(--line);border-radius:18px;background:var(--paper);color:var(--ink);width:min(620px,94vw);max-width:96vw;max-height:90dvh;box-shadow:0 16px 80px #0e1b3a42;padding:0;overflow:hidden}
 dialog[open]{display:flex;flex-direction:column}
 dialog::backdrop{background:#0e172b73}
@@ -220,7 +220,7 @@ aside{background:var(--tint);border-radius:17px 0 0 17px}
 <body data-workspace="FlowFolder">
 <a href="#main" class="skip">跳到主要内容</a>
 <header><div class="container nav flex">
-<div class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44" width="44" height="44" aria-hidden="true"><rect x="1" y="1" width="42" height="42" rx="12" fill="#3855d8"/><path d="M7 13q0-3 3-3h8l4 4h11q4 0 4 3v13q0 3-3 3H10q-3 0-3-3Z" fill="#ffcf61"/><path d="M14 20h8v7h8M22 20h8" fill="none" stroke="#3347aa" stroke-width="2.3"/><g fill="#3347aa"><circle cx="14" cy="20" r="2.6"/><circle cx="30" cy="20" r="2.6"/><circle cx="30" cy="27" r="2.6"/></g></svg><span>Flow<span>Folder</span></span></div>
+<div class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44" width="44" height="44" aria-hidden="true"><rect x="1" y="1" width="42" height="42" rx="12" fill="#3855d8"/><path d="M7 13q0-3 3-3h8l4 4h11q4 0 4 3v13q0 3-3 3H10q-3 0-3-3Z" fill="#6ee6f1"/><path d="M14 20h8v7h8M22 20h8" fill="none" stroke="#3347aa" stroke-width="2.3"/><g fill="#3347aa"><circle cx="14" cy="20" r="2.6"/><circle cx="30" cy="20" r="2.6"/><circle cx="30" cy="27" r="2.6"/></g></svg><span>Flow<span>Folder</span></span></div>
 <div class="flex utility"><div class="lx-languages" role="group" aria-label="Language" ><button type="button" id="en" lang="en" aria-pressed="true">English</button><button type="button" id="zh" lang="zh-CN" aria-pressed="false">简体中文</button></div>
 <span class="local"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2q4 3 9 3 0 13-9 17Q3 18 3 5q5 0 9-3ZM8 12l3 3 5-6"/></svg> 本机处理</span>
 <button id="help" aria-label="使用帮助" aria-haspopup="dialog" class="muted"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M9 9a3 3 0 0 1 6 0c0 2.6-3 2.5-3 5M12 17h.01"/></svg><span>使用帮助</span></button>
@@ -246,7 +246,7 @@ aside{background:var(--tint);border-radius:17px 0 0 17px}
 <defs>
 <pattern id="grid" width="17" height="17" patternUnits="userSpaceOnUse"><circle cx="1.6" cy="1.6" r="1" fill="#fff" opacity=".25"/></pattern>
 <linearGradient x1=".9" y1="0" x2="0" y2="1" id="field"><stop stop-color="#486deb"/><stop offset="1" stop-color="#142b87"/></linearGradient>
-<linearGradient id="folderFace" x2="0.8" y2="0.6"><stop stop-color="#ffe5a2"/><stop offset="1" stop-color="#ffba47"/></linearGradient>
+<linearGradient id="folderFace" x2="0.8" y2="0.6"><stop stop-color="#b4f2f8"/><stop offset="1" stop-color="#afc7f8"/></linearGradient>
 </defs>
 <rect width="460" height="284" fill="url(#field)" rx="19"/>
 <rect x="10" y="10" width="440" height="264" fill="url(#grid)"/>
@@ -255,16 +255,16 @@ aside{background:var(--tint);border-radius:17px 0 0 17px}
 <path d="M116 141H192Q204 141 204 129V74Q204 61 217 61H287M116 141H287M116 141H192Q204 141 204 153V208Q204 221 217 221H287"/>
 <circle cx="204" cy="141" r="8" fill="#a1ffcd" stroke="#234496"/>
 </g>
-<path d="M45 90h49l18 16h49v83H45Z" fill="#ef8d31"/>
+<path d="M45 90h49l18 16h49v83H45Z" fill="#7da5f3"/>
 <g transform="rotate(-8 107 153)">
 <rect x="71" y="73" width="76" height="101" rx="7" fill="#fff"/>
 <path d="M86 91h18m-18 12h44m-44 12h29" stroke="#5a89f4" stroke-width="5" stroke-linecap="round"/></g>
-<path d="M43 127q0-5 5-5h111q8 0 7 8l-10 55q-1 8-10 8H57q-9 0-10-8Z" fill="url(#folderFace)" stroke="#ffdf92" stroke-width="2"/>
+<path d="M43 127q0-5 5-5h111q8 0 7 8l-10 55q-1 8-10 8H57q-9 0-10-8Z" fill="url(#folderFace)" stroke="#a3eff6" stroke-width="2"/>
 <g fill="#fff"><rect x="270" y="35" width="144" height="52" rx="10"/><rect x="270" y="115" width="144" height="52" rx="10"/><rect x="270" y="195" width="144" height="52" rx="10"/></g>
 <g stroke-linecap="round" stroke-linejoin="round" stroke-width="3">
 <path d="M284 56l8 10 15-15" stroke="#008d69"/>
 <path d="M296 129l12 7v12l-12 7-12-7v-12zM284 136l12 7 12-7m-12 7v12" stroke="#565ddd"/>
-<path d="M286 213h20v16h-20zM291 209h10m-10 10h9m-9 5h6" stroke="#c6711e"/>
+<path d="M286 213h20v16h-20zM291 209h10m-10 10h9m-9 5h6" stroke="#5383e5"/>
 <path d="M324 55h66m-66 80h56m-56 80h64" stroke="#2e3f72" stroke-width="6"/>
 <path d="M324 67h38m-38 80h55m-55 80h45" stroke="#b5c7ef" stroke-width="5"/>
 </g></svg></div>
@@ -320,7 +320,7 @@ aside{background:var(--tint);border-radius:17px 0 0 17px}
 </main>
 <footer class="container flex">
 <span><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg>不会修改原文件，也不会运行任务</span>
-<button id="about" class="muted">FlowFolder · v0.2.0</button>
+<button id="about" class="muted">FlowFolder · v0.2.1</button>
 </footer>
 <dialog id="modal" aria-labelledby="modalTitle">
 <div class="flex modalTop"><h2 id="modalTitle"></h2><button id="close" class="icon" aria-label="关闭"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
@@ -1097,7 +1097,7 @@ const dlg=$('modal'), body=$('body'), actions=$('buttons');
 let current=null, filter='',page=0,selected=new Set(),extra=[],history=[],demo=false;
 let timer, busy=false, dark=matchMedia('(prefers-color-scheme:dark)').matches;
 const per=12;
-const colors=['#486cd9','#8958c1','#118367','#ae7221','#b64672','#297399','#637088'];
+const colors=['#486cd9','#8958c1','#118367','#4b7cdd','#8756be','#297399','#637088'];
 const triggers=()=>({push:lx("Push","推送代码"),pull_request:lx("Pull request","合并请求"),workflow_dispatch:lx("Manual","手动运行"),workflow_call:lx("Called by another workflow","被其他任务调用"),schedule:lx("Schedule","定时"),workflow_run:lx("After a workflow","其他任务完成"),issues:lx("Issue update","议题变动"),release:lx("Release","发布版本"),issue_comment:lx("New comment","新增评论"),pull_request_target:lx("Pull request update","合并请求更新")});
 const unique=a=>[...new Set(a)];
 function el(tag,text,cls,parent=body){
@@ -1462,4 +1462,108 @@ $('about').onclick=()=>{
 })();
 })();
 </script>
+<style>
+:where(a,button,input,select,textarea,summary,[tabindex],[contenteditable]):focus-visible{
+ outline:3px solid #2256ca!important;outline-offset:2px!important;box-shadow:0 0 0 3px #fff,0 0 0 6px #fff!important
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::after,*::before{scroll-behavior:auto!important;transition-duration:0s!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
+}
+dialog[data-lx-find][open]{display:block!important;position:fixed!important;inset:0!important;margin:auto!important;width:min(440px,90vw)!important;height:fit-content!important;max-height:88vh!important;box-sizing:border-box!important;padding:22px!important;border:1px solid #aac4ee!important;border-radius:18px!important;background:#fff!important;color:#142849!important;box-shadow:0 18px 68px #09163240!important;text-align:left!important;font:16px/1.5 system-ui,sans-serif!important;overflow:auto!important}
+dialog[data-lx-find]::backdrop{background:#07172b80!important}
+dialog[data-lx-find] strong{font-size:19px;color:#142849!important}
+dialog[data-lx-find] :is(input,button,small,div){position:static!important;max-width:none!important;min-width:0!important;box-sizing:border-box!important;letter-spacing:normal!important;text-transform:none!important;font:15px/1.4 system-ui,sans-serif!important;text-align:left!important;color:#142849!important}
+dialog[data-lx-find] input,dialog[data-lx-find] button{height:auto!important;background:#f1f6fd!important;margin:0!important;padding:8px 12px!important;min-height:36px!important;border-radius:8px!important;border:1px solid transparent!important;white-space:normal!important;overflow-wrap:anywhere!important;cursor:pointer!important}
+dialog[data-lx-find]>button{float:right!important;width:auto!important}
+dialog[data-lx-find] input{display:block!important;width:100%!important;margin:18px 0 10px!important;border-color:#6982ad!important;background:#fff!important;cursor:text!important}
+dialog[data-lx-find] input::placeholder{color:#4a6386!important}
+dialog[data-lx-find] div{display:block!important;max-height:38vh!important;margin:6px -6px!important;padding:6px!important;overflow:auto!important}
+dialog[data-lx-find] button[data-target]{display:block!important;width:100%!important;margin-bottom:6px!important}
+dialog[data-lx-find] button:is(:hover,:focus-visible){background:#173f8a!important;color:#fff!important}
+dialog[data-lx-find] small{display:block!important;font-size:13px!important;color:#455b7c!important}
+@media(forced-colors:active){:focus-visible{outline-color:Highlight!important}}
+</style><script>(function installControlFinder(){
+  const keys = 'button,a[href],input:not([type=hidden]),select,textarea,summary,[contenteditable=true],[tabindex],[role=button]';
+  let dlg;
+  function open(){
+    if(dlg || document.querySelector('dialog[open],[aria-modal="true"]:not([hidden])'))return;
+    const zh = document.documentElement.lang.toLowerCase().startsWith('zh');
+    const previous = document.activeElement;
+    const items=[];
+    for(const el of document.querySelectorAll(keys)){
+      if(el.tabIndex<0 || el.matches(':disabled,[aria-disabled=true]') || el.closest('[hidden],[inert],[aria-hidden=true]') || !el.getClientRects().length || getComputedStyle(el).visibility!=='visible')continue;
+      const label = el.getAttribute('aria-label') || el.labels?.[0]?.textContent || el.title ||
+        el.getAttribute('placeholder') || (el.matches('button,a,summary,[role=button]') ? el.textContent : '') || el.name || el.id;
+      if(!label)continue;
+      const text=label.trim().replace(/\s+/g,' ').slice(0,112);
+      if(text)items.push({el,text});
+    }
+    dlg=document.createElement('dialog');
+    dlg.setAttribute('data-lx-find','');
+    const heading=zh?'查找操作':'Find a control';
+    dlg.setAttribute('aria-label',heading);
+    function child(type,text,parent=dlg){
+      const e=document.createElement(type);
+      if(text)e.textContent=text;
+      parent.append(e);return e;
+    }
+    child('strong',heading);
+    const close=child('button',zh?'关闭':'Close');
+    close.type='button';
+    close.addEventListener('click',dismiss);
+    const input=child('input');
+    input.setAttribute('aria-label',heading);
+    input.autocomplete='off'; input.spellcheck=false;
+    input.placeholder=zh?'输入按钮或输入框名称':'Search buttons and fields';
+    const info=child('small');
+    info.setAttribute('role','status');
+    const list=child('div');
+    const hint=child('small',zh?'回车只移动焦点，Esc 返回。':'Enter moves focus only. Esc returns.');
+    const box=dlg;
+    for(const type of ['click','input','change','keyup'])box.addEventListener(type,e=>e.stopPropagation());
+    function dismiss(){
+      if(!box.open)return;
+      box.close();box.remove();dlg=null;
+      if(previous?.isConnected)previous.focus({preventScroll:true});
+    }
+    function go(el){
+      if(!el?.isConnected)return;
+      dismiss();
+      el.focus({preventScroll:true});
+      el.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'});
+    }
+    function render(){
+      list.replaceChildren();
+      const terms=input.value.toLowerCase().split(/\s+/).filter(Boolean);
+      const matches=items.filter(row=>terms.every(t=>row.text.toLowerCase().includes(t)));
+      info.textContent=matches.length?(zh?matches.length+' 个匹配项':matches.length+' matches'):(zh?'没有匹配项，试试更短的词。':'No match. Try a shorter term.');
+      for(const row of matches){
+        const b=child('button',row.text,list);
+        b.type='button';b.setAttribute('data-target','');
+        b.addEventListener('click',()=>go(row.el));
+      }
+    }
+    input.addEventListener('input',render);
+    box.addEventListener('keydown',event=>{
+      if(event.isComposing)return;
+      event.stopPropagation();
+      if(event.key==='Escape'){event.preventDefault();dismiss();return;}
+      if(event.key==='Enter'&&event.target===input){event.preventDefault();list.firstElementChild?.click();return;}
+      if(event.key==='ArrowDown'||event.key==='ArrowUp'){
+        event.preventDefault();
+        const down=event.key==='ArrowDown';
+        const next=event.target===input?(down?list.firstElementChild:list.lastElementChild):(down?event.target.nextElementSibling:event.target.previousElementSibling);
+        (next?.matches('button[data-target]')?next:input).focus();
+      }
+    },true);
+    box.addEventListener('cancel',event=>{event.preventDefault();dismiss();});
+    box.addEventListener('close',()=>{if(dlg===box){box.remove();dlg=null;}},{once:true});
+    document.body.append(box);render();box.showModal();input.focus();
+  }
+  window.addEventListener('keydown',e=>{
+    if(e.altKey && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.repeat && !e.isComposing && (e.code==='Slash'||e.key==='/')){
+      e.preventDefault();e.stopImmediatePropagation();open();
+    }
+  },true);
+})();</script>
 </body></html>

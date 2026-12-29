@@ -1,3 +1,4 @@
+import addFinder from '../workspace.cjs';
 import fs from 'node:fs';
 import {icon} from '../ui/icons.mjs';
 const uri=p=>new URL('../'+p,import.meta.url);
@@ -15,6 +16,7 @@ const code=vendor+"\n;(()=>{\n'use strict';\nconst licenses="+JSON.stringify(lic
  '\n;(()=>{\n'+plain('ui/app.mjs')+'\n})();\n})();\n';
 if(/<\/script/i.test(code))throw Error('unexpected script end');
 function emit(path,content){
+ if (path==='FlowFolder.html') content=addFinder(content);
  if(check){
   if(!fs.existsSync(uri(path))||read(path)!==content)throw Error(path+' needs rebuilding');
  }else fs.writeFileSync(uri(path),content);

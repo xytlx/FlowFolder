@@ -767,7 +767,7 @@ const dlg=$('modal'), body=$('body'), actions=$('buttons');
 let current=null, filter='',page=0,selected=new Set(),extra=[],history=[],demo=false;
 let timer, busy=false, dark=matchMedia('(prefers-color-scheme:dark)').matches;
 const per=12;
-const colors=['#486cd9','#8958c1','#118367','#ae7221','#b64672','#297399','#637088'];
+const colors=['#486cd9','#8958c1','#118367','#4b7cdd','#8756be','#297399','#637088'];
 const triggers=()=>({push:lx("Push","推送代码"),pull_request:lx("Pull request","合并请求"),workflow_dispatch:lx("Manual","手动运行"),workflow_call:lx("Called by another workflow","被其他任务调用"),schedule:lx("Schedule","定时"),workflow_run:lx("After a workflow","其他任务完成"),issues:lx("Issue update","议题变动"),release:lx("Release","发布版本"),issue_comment:lx("New comment","新增评论"),pull_request_target:lx("Pull request update","合并请求更新")});
 const unique=a=>[...new Set(a)];
 function el(tag,text,cls,parent=body){
